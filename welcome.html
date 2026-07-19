@@ -21,25 +21,22 @@ font-family:'Poppins',sans-serif;
 
 body{
 
-background:#F5F8FA;
+background:#F4F8FB;
 
 }
 
 .header{
 
+background:#33A7B5;
 height:80px;
 
-background:#33A7B5;
-
 display:flex;
-
 justify-content:space-between;
-
 align-items:center;
 
 padding:0 40px;
 
-box-shadow:0 5px 15px rgba(0,0,0,.15);
+box-shadow:0 4px 15px rgba(0,0,0,.15);
 
 }
 
@@ -49,7 +46,7 @@ height:55px;
 
 }
 
-.header h2{
+.portal-title{
 
 color:white;
 
@@ -65,35 +62,35 @@ padding:50px;
 
 }
 
-.welcome{
+.welcome-box{
 
 background:white;
 
-padding:30px;
+padding:35px;
 
-border-radius:15px;
+border-radius:18px;
 
-box-shadow:0 5px 20px rgba(0,0,0,.08);
+box-shadow:0 10px 25px rgba(0,0,0,.08);
 
-margin-bottom:40px;
+margin-bottom:45px;
 
 }
 
-.welcome h1{
+.welcome-box h1{
 
-font-size:34px;
+font-size:36px;
 
 color:#222;
 
 }
 
-.welcome span{
+.welcome-box span{
 
 color:#33A7B5;
 
 }
 
-.welcome p{
+.welcome-box p{
 
 margin-top:10px;
 
@@ -103,13 +100,13 @@ color:#666;
 
 }
 
-.cards{
+.dashboard{
 
 display:grid;
 
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
 
-gap:30px;
+gap:35px;
 
 }
 
@@ -117,15 +114,15 @@ gap:30px;
 
 background:white;
 
-border-radius:20px;
+border-radius:18px;
 
 padding:35px;
 
 text-align:center;
 
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-
 cursor:pointer;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
 
 transition:.35s;
 
@@ -133,7 +130,7 @@ transition:.35s;
 
 .card:hover{
 
-transform:translateY(-8px);
+transform:translateY(-10px);
 
 box-shadow:0 15px 30px rgba(0,0,0,.15);
 
@@ -141,15 +138,13 @@ box-shadow:0 15px 30px rgba(0,0,0,.15);
 
 .icon{
 
-font-size:55px;
+font-size:65px;
 
 margin-bottom:20px;
 
 }
 
-.card h3{
-
-font-size:22px;
+.card h2{
 
 margin-bottom:12px;
 
@@ -161,11 +156,13 @@ color:#222;
 
 color:#666;
 
-font-size:14px;
+font-size:15px;
+
+line-height:1.6;
 
 }
 
-.footer{
+.logout{
 
 position:fixed;
 
@@ -175,7 +172,7 @@ right:20px;
 
 }
 
-.footer button{
+.logout button{
 
 background:#33A7B5;
 
@@ -183,23 +180,35 @@ color:white;
 
 border:none;
 
-padding:14px 22px;
-
-border-radius:10px;
-
-cursor:pointer;
+padding:14px 24px;
 
 font-size:15px;
 
 font-weight:600;
 
+border-radius:10px;
+
+cursor:pointer;
+
 transition:.3s;
 
 }
 
-.footer button:hover{
+.logout button:hover{
 
-background:#248796;
+background:#238796;
+
+}
+
+.footer{
+
+margin-top:50px;
+
+text-align:center;
+
+color:#888;
+
+font-size:14px;
 
 }
 
@@ -213,13 +222,17 @@ background:#248796;
 
 <img src="images/logo.png" class="logo">
 
-<h2>Karnataka Manpower Management Portal</h2>
+<div class="portal-title">
+
+Karnataka Manpower Management Portal
+
+</div>
 
 </div>
 
 <div class="container">
 
-<div class="welcome">
+<div class="welcome-box">
 
 <h1>
 
@@ -231,37 +244,25 @@ Welcome,
 
 <p>
 
-Site :
+<b>Site :</b>
 
-<strong id="site"></strong>
-
-</p>
-
-</div>
-
-<div class="card" onclick="window.location='orgchart.html'">
-
-<div class="icon">🌳</div>
-
-<h3>Organization Chart</h3>
-
-<p>
-
-View complete organizational structure.
+<span id="site"></span>
 
 </p>
 
 </div>
 
-<div class="card" onclick="window.location='departments.html'">
+<div class="dashboard">
+
+<div class="card" onclick="window.location='deploy.html'">
 
 <div class="icon">👷</div>
 
-<h3>Deploy Manpower</h3>
+<h2>Deploy Manpower</h2>
 
 <p>
 
-Deploy employees across Karnataka Sites.
+Deploy employees across Karnataka sites based on manpower requirements and availability.
 
 </p>
 
@@ -271,11 +272,25 @@ Deploy employees across Karnataka Sites.
 
 <div class="icon">🔄</div>
 
-<h3>Recall Manpower</h3>
+<h2>Recall Manpower</h2>
 
 <p>
 
-Recall deployed employees from sites.
+Recall deployed employees back to their parent locations whenever required.
+
+</p>
+
+</div>
+
+<div class="card" onclick="window.location='orgchart.html'">
+
+<div class="icon">🏢</div>
+
+<h2>Organization Chart</h2>
+
+<p>
+
+View the complete organizational hierarchy of Karnataka Operations.
 
 </p>
 
@@ -283,9 +298,15 @@ Recall deployed employees from sites.
 
 </div>
 
+<div class="footer">
+
+© 2026 Serentica Renewables Private Limited
+
 </div>
 
-<div class="footer">
+</div>
+
+<div class="logout">
 
 <button onclick="logout()">
 
@@ -298,7 +319,6 @@ Return to Login Page
 <script>
 
 let username=localStorage.getItem("username");
-
 let site=localStorage.getItem("site");
 
 if(!username){
@@ -308,7 +328,6 @@ window.location="index.html";
 }
 
 document.getElementById("username").innerHTML=username;
-
 document.getElementById("site").innerHTML=site;
 
 function logout(){
