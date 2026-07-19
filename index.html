@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Serentica Renewables | Karnataka Manpower Management</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.45)),
+url('images/background.jpg');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+}
+
+.container{
+
+width:420px;
+
+background:rgba(255,255,255,.12);
+
+backdrop-filter:blur(18px);
+
+padding:40px;
+
+border-radius:18px;
+
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+
+border:1px solid rgba(255,255,255,.25);
+
+text-align:center;
+
+}
+
+.logo{
+
+width:170px;
+
+margin-bottom:15px;
+
+}
+
+h1{
+
+color:white;
+
+font-size:28px;
+
+font-weight:600;
+
+margin-bottom:5px;
+
+}
+
+.subtitle{
+
+color:white;
+
+font-size:14px;
+
+margin-bottom:30px;
+
+opacity:.9;
+
+}
+
+.input-box{
+
+margin-bottom:20px;
+
+text-align:left;
+
+}
+
+.input-box label{
+
+color:white;
+
+font-size:14px;
+
+font-weight:500;
+
+display:block;
+
+margin-bottom:8px;
+
+}
+
+.input-box input{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+outline:none;
+
+border-radius:10px;
+
+font-size:15px;
+
+}
+
+.forgot{
+
+text-align:right;
+
+margin-bottom:25px;
+
+}
+
+.forgot a{
+
+color:#ffffff;
+
+font-size:13px;
+
+text-decoration:none;
+
+}
+
+.forgot a:hover{
+
+text-decoration:underline;
+
+}
+
+.login-btn{
+
+width:100%;
+
+padding:14px;
+
+border:none;
+
+border-radius:10px;
+
+background:#33A7B5;
+
+color:white;
+
+font-size:16px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.login-btn:hover{
+
+background:#248896;
+
+transform:translateY(-2px);
+
+}
+
+.footer{
+
+margin-top:25px;
+
+color:white;
+
+font-size:12px;
+
+opacity:.8;
+
+}
+
+@media(max-width:500px){
+
+.container{
+
+width:92%;
+
+padding:30px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="images/logo.png" class="logo">
+
+<h1>Karnataka Manpower Portal</h1>
+
+<p class="subtitle">
+
+Serentica Renewables Private Limited
+
+</p>
+
+<form id="loginForm">
+
+<div class="input-box">
+
+<label>Login ID</label>
+
+<input
+type="text"
+id="username"
+placeholder="Enter Login ID"
+required>
+
+</div>
+
+<div class="input-box">
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+required>
+
+</div>
+
+<div class="forgot">
+
+<a href="#">Forgot Password?</a>
+
+</div>
+
+<button
+type="submit"
+class="login-btn">
+
+LOGIN
+
+</button>
+
+</form>
+
+<div class="footer">
+
+© 2026 Serentica Renewables Pvt. Ltd.<br>
+
+Karnataka Manpower Management System
+
+</div>
+
+</div>
+
+<script>
+
+const users = {
+
+"admin@123":{
+
+password:"admin@123",
+
+name:"Administrator",
+
+site:"Karnataka Operations"
+
+},
+
+"Nitesh@123":{
+
+password:"Nitesh@123",
+
+name:"Nitesh",
+
+site:"Pokhar Site"
+
+},
+
+"Upender@123":{
+
+password:"Upender@123",
+
+name:"Upender",
+
+site:"Koppal Site"
+
+},
+
+"Prem@123":{
+
+password:"Prem@123",
+
+name:"Prem",
+
+site:"Corporate Office"
+
+}
+
+};
+
+document.getElementById("loginForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let username=document.getElementById("username").value.trim();
+
+let password=document.getElementById("password").value.trim();
+
+if(users[username] && users[username].password===password){
+
+localStorage.setItem("username",users[username].name);
+
+localStorage.setItem("site",users[username].site);
+
+window.location.href="welcome.html";
+
+}
+
+else{
+
+alert("Invalid Login ID or Password");
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
