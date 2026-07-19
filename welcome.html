@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | Serentica Renewables</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#F5F8FA;
+
+}
+
+.header{
+
+height:80px;
+
+background:#33A7B5;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 40px;
+
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.logo{
+
+height:55px;
+
+}
+
+.header h2{
+
+color:white;
+
+font-size:24px;
+
+font-weight:600;
+
+}
+
+.container{
+
+padding:50px;
+
+}
+
+.welcome{
+
+background:white;
+
+padding:30px;
+
+border-radius:15px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+margin-bottom:40px;
+
+}
+
+.welcome h1{
+
+font-size:34px;
+
+color:#222;
+
+}
+
+.welcome span{
+
+color:#33A7B5;
+
+}
+
+.welcome p{
+
+margin-top:10px;
+
+font-size:18px;
+
+color:#666;
+
+}
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:30px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:20px;
+
+padding:35px;
+
+text-align:center;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 15px 30px rgba(0,0,0,.15);
+
+}
+
+.icon{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+}
+
+.card h3{
+
+font-size:22px;
+
+margin-bottom:12px;
+
+color:#222;
+
+}
+
+.card p{
+
+color:#666;
+
+font-size:14px;
+
+}
+
+.footer{
+
+position:fixed;
+
+bottom:20px;
+
+right:20px;
+
+}
+
+.footer button{
+
+background:#33A7B5;
+
+color:white;
+
+border:none;
+
+padding:14px 22px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:15px;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.footer button:hover{
+
+background:#248796;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<img src="images/logo.png" class="logo">
+
+<h2>Karnataka Manpower Management Portal</h2>
+
+</div>
+
+<div class="container">
+
+<div class="welcome">
+
+<h1>
+
+Welcome,
+
+<span id="username"></span>
+
+</h1>
+
+<p>
+
+Site :
+
+<strong id="site"></strong>
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card" onclick="window.location='departments.html'">
+
+<div class="icon">🏢</div>
+
+<h3>View Departments</h3>
+
+<p>
+
+View all operational departments across Karnataka.
+
+</p>
+
+</div>
+
+<div class="card" onclick="window.location='orgchart.html'">
+
+<div class="icon">🌳</div>
+
+<h3>Organization Chart</h3>
+
+<p>
+
+View complete organizational structure.
+
+</p>
+
+</div>
+
+<div class="card" onclick="window.location='departments.html'">
+
+<div class="icon">👷</div>
+
+<h3>Deploy Manpower</h3>
+
+<p>
+
+Deploy employees across Karnataka Sites.
+
+</p>
+
+</div>
+
+<div class="card" onclick="window.location='recall.html'">
+
+<div class="icon">🔄</div>
+
+<h3>Recall Manpower</h3>
+
+<p>
+
+Recall deployed employees from sites.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+<button onclick="logout()">
+
+Return to Login Page
+
+</button>
+
+</div>
+
+<script>
+
+let username=localStorage.getItem("username");
+
+let site=localStorage.getItem("site");
+
+if(!username){
+
+window.location="index.html";
+
+}
+
+document.getElementById("username").innerHTML=username;
+
+document.getElementById("site").innerHTML=site;
+
+function logout(){
+
+localStorage.clear();
+
+window.location="index.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
